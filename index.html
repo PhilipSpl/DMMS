@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123654">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>DLRG · Medizinlager</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#f2f6fa;color:#123654;font:1rem/1.5 system-ui,sans-serif}
+    main{max-width:29rem;background:white;border:1px solid #dfe7ef;border-radius:20px;padding:clamp(22px,6vw,42px);box-shadow:0 12px 50px #122e4810}
+    strong{color:#126189;letter-spacing:.1em;font-size:.88rem}
+    h1{font-size:clamp(1.7rem,6vw,2.2rem);margin:.35em 0;letter-spacing:-.03em}
+    p{margin:0 0 1.5em;color:#415c76}a{display:block;color:white;text-align:center;padding:14px 20px;background:#123654;text-decoration:none;border-radius:12px;font-weight:650}
+    a:focus-visible{outline:3px solid #1683b7;outline-offset:4px}
+  </style>
+</head>
+<body>
+  <main>
+    <strong>DLRG · DMMS</strong>
+    <h1>Medizinlager</h1>
+    <p>Du wirst zum gemeinsamen DLRG-Bestand weitergeleitet. Falls die Seite hier bleibt, öffne das Lager über den Button.</p>
+    <a id="lager" href="https://dmms-teamlager-isar-48.featheryheath64.chatgpt.site/" rel="noreferrer">Medizinlager öffnen</a>
+  </main>
+  <script>
+    const link = document.getElementById('lager')
+    const destination = new URL(link.href)
+    const site = new URLSearchParams(location.hash.slice(1)).get('ort') || new URLSearchParams(location.search).get('ort')
+    if (site && /^[a-zA-Z0-9-]{1,48}$/.test(site)) destination.searchParams.set('ort', site)
+    link.href = destination.href
+    if (location.origin !== destination.origin) location.replace(link.href)
+  </script>
+</body>
+</html>
